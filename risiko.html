@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>DiaRisk Check - Penilaian Risiko Diabetes</title>
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+background: linear-gradient(135deg,#6d1b2a,#a8324a);
+margin:0;
+padding:0;
+}
+
+.container{
+width:650px;
+margin:40px auto;
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+h2{
+text-align:center;
+color:#6d1b2a;
+margin-bottom:20px;
+}
+
+label{
+font-weight:bold;
+margin-top:10px;
+display:block;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:5px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:20px;
+border:none;
+background:#6d1b2a;
+color:white;
+font-size:16px;
+border-radius:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#8c2437;
+}
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+}
+
+.popup-content{
+background:white;
+width:350px;
+margin:180px auto;
+padding:25px;
+border-radius:12px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.popup-content h3{
+color:#6d1b2a;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Penilaian Risiko Diabetes</h2>
+
+<label>ID Pasien</label>
+<input type="text" id="idpasien" readonly>
+
+<label>Hasil IMT</label>
+<input type="number" id="imt" placeholder="Masukkan hasil IMT">
+
+<label>Jenis Kelamin</label>
+<select id="gender">
+<option value="0">Laki-laki</option>
+<option value="1">Perempuan</option>
+</select>
+
+<label>Riwayat Keluarga Diabetes</label>
+<select id="keluarga">
+<option value="0">Tidak Ada</option>
+<option value="2">Ada</option>
+</select>
+
+<label>Aktivitas Fisik</label>
+<select id="aktivitas">
+<option value="0">Aktif</option>
+<option value="1">Jarang olahraga</option>
+</select>
+
+<label>Konsumsi makanan/minuman manis</label>
+<select id="manis">
+<option value="0">Jarang</option>
+<option value="1">Sering</option>
+</select>
+
+<label>Sering Haus (Polidipsia)</label>
+<select id="haus">
+<option value="0">Tidak</option>
+<option value="1">Ya</option>
+</select>
+
+<label>Sering Lapar (Polifagia)</label>
+<select id="lapar">
+<option value="0">Tidak</option>
+<option value="1">Ya</option>
+</select>
+
+<label>Sering Buang Air Kecil (Poliuria)</label>
+<select id="kencing">
+<option value="0">Tidak</option>
+<option value="1">Ya</option>
+</select>
+
+<label>Kebiasaan Merokok</label>
+<select id="rokok">
+<option value="0">Tidak</option>
+<option value="1">Ya</option>
+</select>
+
+<label>Konsumsi Alkohol</label>
+<select id="alkohol">
+<option value="0">Tidak</option>
+<option value="1">Ya</option>
+</select>
+
+<label>Pola Tidur</label>
+<select id="tidur">
+<option value="0">≥ 6 jam</option>
+<option value="1">< 6 jam / sering begadang</option>
+</select>
+
+<label>Tingkat Stress</label>
+<select id="stress">
+<option value="0">Rendah</option>
+<option value="1">Tinggi</option>
+</select>
+
+<button onclick="hitungRisiko()">Cek Risiko Diabetes</button>
+
+</div>
+
+
+<!-- POPUP HASIL -->
+
+<div class="popup" id="popup">
+<div class="popup-content">
+
+<h3 id="hasil"></h3>
+<p id="skor"></p>
+
+<button onclick="lanjutEdukasi()">Lihat Edukasi</button>
+
+</div>
+</div>
+
+
+<script>
+
+// ID PASIEN OTOMATIS
+document.getElementById("idpasien").value =
+"PSN-" + Math.floor(Math.random()*9000+1000);
+
+
+// HITUNG RISIKO
+function hitungRisiko(){
+
+let imt = document.getElementById("imt").value;
+
+let skor = 0;
+
+skor += parseInt(document.getElementById("gender").value);
+skor += parseInt(document.getElementById("keluarga").value);
+skor += parseInt(document.getElementById("aktivitas").value);
+skor += parseInt(document.getElementById("manis").value);
+skor += parseInt(document.getElementById("haus").value);
+skor += parseInt(document.getElementById("lapar").value);
+skor += parseInt(document.getElementById("kencing").value);
+skor += parseInt(document.getElementById("rokok").value);
+skor += parseInt(document.getElementById("alkohol").value);
+skor += parseInt(document.getElementById("tidur").value);
+skor += parseInt(document.getElementById("stress").value);
+
+
+// skor IMT
+if(imt >= 25){
+skor += 2;
+}
+
+
+// kategori risiko
+let hasil="";
+
+if(skor <=3){
+hasil="Risiko Diabetes: RENDAH";
+localStorage.setItem("risk","rendah");
+}
+
+else if(skor <=6){
+hasil="Risiko Diabetes: SEDANG";
+localStorage.setItem("risk","sedang");
+}
+
+else{
+hasil="Risiko Diabetes: TINGGI";
+localStorage.setItem("risk","tinggi");
+}
+
+document.getElementById("hasil").innerText = hasil;
+document.getElementById("skor").innerText = "Total Skor Risiko: "+skor;
+
+document.getElementById("popup").style.display="block";
+
+}
+
+
+// KE HALAMAN EDUKASI
+function lanjutEdukasi(){
+window.location.href="edukasi.html";
+}
+
+</script>
+
+</body>
+</html>

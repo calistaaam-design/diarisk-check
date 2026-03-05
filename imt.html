@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>DiaRisk Check - IMT</title>
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#5a0000,#8b0000);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+.card{
+background:rgba(255,255,255,0.1);
+padding:30px;
+border-radius:25px;
+width:350px;
+text-align:center;
+}
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:12px;
+background:rgba(255,255,255,0.2);
+color:white;
+}
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:12px;
+background:linear-gradient(45deg,#ff4d4d,#800000);
+color:white;
+cursor:pointer;
+}
+.modal{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.7);
+display:none;
+justify-content:center;
+align-items:center;
+}
+.modal-content{
+background:#8b0000;
+padding:25px;
+border-radius:20px;
+text-align:center;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>Perhitungan IMT</h2>
+<input type="number" id="bb" placeholder="Berat Badan (kg)">
+<input type="number" id="tb" placeholder="Tinggi Badan (cm)">
+<button onclick="hitungIMT()">Hitung IMT</button>
+</div>
+
+<div class="modal" id="popup">
+<div class="modal-content">
+<h3 id="hasilIMT"></h3>
+<button onclick="lanjut()">Lanjut</button>
+</div>
+</div>
+
+<script>
+function hitungIMT(){
+let imt=bb.value/((tb.value/100)*(tb.value/100));
+localStorage.setItem("imt",imt);
+let kategori=imt<18.5?"Kurus":imt<25?"Normal":imt<30?"Overweight":"Obesitas";
+hasilIMT.innerText="IMT: "+imt.toFixed(1)+" ("+kategori+")";
+popup.style.display="flex";
+}
+function lanjut(){
+window.location.href="risiko.html";
+}
+</script>
+
+</body>
+</html>
